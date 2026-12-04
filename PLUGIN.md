@@ -34,7 +34,7 @@ plugin for those clients' local marketplace installs.
 If you are new to Firedrill, [create your first workspace in the web app](https://app.firedrill.run/signin).
 No card is required. Reuse that workspace when authorizing the CLI and MCP.
 
-- **Firedrill CLI** to run drills on your machine: `npm install -g firedrill-run`,
+- **Firedrill CLI** to run simulations on your machine: `npm install -g firedrill-run`,
   then `firedrill init` to sign in.
 - **Remote MCP** (optional) at `https://mcp.firedrill.run`, added with your
   client's own MCP command and browser OAuth. `firedrill mcp --agent claude|codex|other`

@@ -1,6 +1,6 @@
 ---
 name: firedrill
-description: Run Firedrill simulations against an agent or agentic application in the user's project. Use when the user wants to test, drill, stress or evaluate their agent against synthetic users, hosted tools and evolving worlds, or wants to read a Firedrill report. You (the coding agent) are the operator; the Firedrill CLI and optional remote MCP do the cloud work.
+description: Run Firedrill simulations of an AI agent or agentic application in the user's project. Use when the user wants to test, simulate, drill, stress or evaluate their agent in a world of simulated apps, data and people, or wants to read a Firedrill report. You (the coding agent) are the operator; the Firedrill CLI and optional remote MCP do the cloud work.
 ---
 
 # Firedrill

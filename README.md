@@ -1,13 +1,13 @@
 # Firedrill skill
 
 [Firedrill](https://firedrill.run) is a simulation platform for AI agents. It
-runs your real agent against synthetic users, hosted synthetic tools and
-scenarios, then reports what happened, without touching production.
+runs your real agent in a world of simulated apps, data and people, then
+shows what it did, what went wrong and why, without touching production.
 
 This repository holds the `firedrill` skill: instructions that let a coding
 agent (Claude Code, Codex, Cursor and others) set up Firedrill, describe your
-agent, build its synthetic world, run drills on your machine and explain the
-reports. The skill is instructions only. It contains no credentials, binary,
+agent, build its simulated world, run simulations on your machine and explain
+the reports. The skill is instructions only. It contains no credentials, binary,
 MCP server or runtime, and installing it runs nothing.
 
 ## Install the skill
@@ -30,7 +30,7 @@ New to Firedrill? [Create your first workspace in the web app](https://app.fired
 before connecting the CLI or MCP. No card is required. If you already have a
 workspace, reuse it.
 
-Drills run through the Firedrill CLI (npm package `firedrill-run`, command
+Simulations run through the Firedrill CLI (npm package `firedrill-run`, command
 `firedrill`). It requires Node.js `>=22.23.4 <23 || >=24.11.1 <25 ||
 >=26.13.1 <27`.
 
@@ -50,7 +50,7 @@ that process running until the person approves.
 The Firedrill MCP server is at `https://mcp.firedrill.run` (Streamable HTTP,
 browser OAuth, no path suffix). It can plan, apply, watch and inspect cloud
 resources; it cannot read your files or start local processes, so the CLI is
-still needed to run drills.
+still needed to run your agent.
 
 ```sh
 claude mcp add --transport http firedrill https://mcp.firedrill.run

@@ -1,7 +1,7 @@
 {
   "name": "firedrill",
-  "version": "3.0.2",
-  "description": "Set up Firedrill and run simulations of your AI agent with synthetic users, tools and scenarios.",
+  "version": "3.0.3",
+  "description": "Set up Firedrill and run simulations of your AI agent in a world of simulated apps, data and people.",
   "author": {
     "name": "Firedrill"
   },
