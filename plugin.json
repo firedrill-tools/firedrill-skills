@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "firedrill",
-  "version": "3.0.2",
-  "description": "Set up Firedrill and run simulations of your AI agent with synthetic users, tools and scenarios.",
+  "version": "3.0.3",
+  "description": "Set up Firedrill and run simulations of your AI agent in a world of simulated apps, data and people.",
   "author": {
     "name": "Firedrill"
   },
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "Firedrill",
         "shortDescription": "Simulate your AI agent before production",
-        "longDescription": "Instructions for coding agents to set up Firedrill, register the user's AI agent, build its synthetic world, run drills on the user's machine and read the reports. The skill contains instructions only: no credentials, MCP server or runtime. Drills need the Firedrill CLI (npm package firedrill-run); the remote MCP server at https://mcp.firedrill.run is optional.",
+        "longDescription": "Instructions for coding agents to set up Firedrill, register the user's AI agent, build a world of simulated apps, data and people, run simulations on the user's machine and read the reports. The skill contains instructions only: no credentials, MCP server or runtime. Running the agent needs the Firedrill CLI (npm package firedrill-run); the remote MCP server at https://mcp.firedrill.run is optional.",
         "developerName": "Firedrill",
         "category": "Productivity",
         "capabilities": [],

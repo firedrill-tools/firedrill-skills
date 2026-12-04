@@ -1,7 +1,7 @@
 interface:
   display_name: "Firedrill"
-  short_description: "Drill your agent against synthetic users, hosted tools and worlds"
-  default_prompt: "Use $firedrill to inspect this project, plan a drill for its agent with my approval, run it and explain the report."
+  short_description: "Simulate your AI agent in a world of simulated apps, data and people"
+  default_prompt: "Use $firedrill to inspect this project, plan a simulation of its agent with my approval, run it and explain the report."
 policy:
   allow_implicit_invocation: true
 dependencies:
