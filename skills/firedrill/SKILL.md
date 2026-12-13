@@ -40,6 +40,14 @@ Prefer the Firedrill MCP tools when they are available; otherwise use the `fired
 5. **Check the fix**: `rerun_simulation` / `firedrill rerun <id>` runs the same AI users again.
    Ask follow-up questions about a run with `ask_about_simulation` / `firedrill ask <id> "…"`.
 
+## A flow that isn't built yet
+
+Screens from a design tool or mock-ups can be tried before any code exists: MCP
+`start_screenshot_simulation` (images in order, as base64 or public addresses) or
+`firedrill screenshots ./flow "<question>"` (files or a folder, sorted by name, up to 20).
+The AI users look at each screen and say what they would do; nothing is clicked or saved, so
+say that it can't show whether clicks, form checks or saving work.
+
 ## Good to know
 
 - Simulations spend credits: `get_credits` / `firedrill credits --users 3` shows the cost first.
