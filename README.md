@@ -1,14 +1,23 @@
 # Firedrill skill
 
-[Firedrill](https://firedrill.run) is a simulation platform for AI agents. It
-runs your real agent in a world of simulated apps, data and people, then
-shows what it did, what went wrong and why, without touching production.
+[Firedrill](https://firedrill.run) tests web apps with AI users. Each AI user has its own
+persona, uses your app in a real browser, on localhost or a deployed address, and reports what
+happened: where they succeeded, where they struggled or gave up, with evidence and next steps.
+Results are simulated behaviour, not measured human behaviour, and there is no pass or fail.
 
-This repository holds the `firedrill` skill: instructions that let a coding
-agent (Claude Code, Codex, Cursor and others) set up Firedrill, describe your
-agent, build its simulated world, run simulations on your machine and explain
-the reports. The skill is instructions only. It contains no credentials, binary,
-MCP server or runtime, and installing it runs nothing.
+This repository holds the `firedrill` skill: instructions that teach a coding agent (Claude
+Code, Codex, Grok Build (Cursor), VS Code and others) when and how to test the app it builds
+with Firedrill, and how to act on the findings. The skill is instructions only. It contains no
+credentials, binary or runtime, and installing it runs nothing.
+
+## The quickest way
+
+```sh
+npx @firedrill-run/cli setup
+```
+
+It finds your coding agents and asks, with checkboxes, which to set up and what to add: the
+Firedrill MCP server, this skill, and for Claude Code the plugin that bundles both.
 
 ## Install the skill
 
@@ -19,61 +28,46 @@ npx skills add firedrill-tools/firedrill-skills
 - Installs into the project by default. Add `-g` for a global install.
 - Target one client with `-a <agent>`, for example `-a claude-code` or `-a codex`.
 - Update with `npx skills update firedrill`; remove with `npx skills remove firedrill`.
-- The skills CLI needs Node.js 22.20 or later.
 
-Clients without skills CLI support can copy `skills/firedrill/` (SKILL.md and
-`references/`) into their skills or instructions folder.
+Clients without skills CLI support can copy `skills/firedrill/` into their skills or
+instructions folder.
 
-## Install the CLI
+## The MCP server
 
-New to Firedrill? [Create your first workspace in the web app](https://app.firedrill.run/signin)
-before connecting the CLI or MCP. No card is required. If you already have a
-workspace, reuse it.
-
-Simulations run through the Firedrill CLI (npm package `firedrill-run`, command
-`firedrill`). It requires Node.js `>=22.23.4 <23 || >=24.11.1 <25 ||
->=26.13.1 <27`.
-
-```sh
-npm install -g firedrill-run
-firedrill init
-```
-
-Or without a global install: `npx firedrill-run init`. `npx` does not install a
-global `firedrill` command, so keep the `npx firedrill-run` prefix on later
-commands. `init` signs you in through a browser device flow. A coding agent
-runs it once with `--json --no-browser`, relays the link and code, and keeps
-that process running until the person approves.
-
-## Remote MCP (optional)
-
-The Firedrill MCP server is at `https://mcp.firedrill.run` (Streamable HTTP,
-browser OAuth, no path suffix). It can plan, apply, watch and inspect cloud
-resources; it cannot read your files or start local processes, so the CLI is
-still needed to run your agent.
+The skill works through the Firedrill MCP server at `https://mcp.firedrill.run` (Streamable
+HTTP, sign-in in the browser, no API key):
 
 ```sh
 claude mcp add --transport http firedrill https://mcp.firedrill.run
-codex mcp add firedrill --url https://mcp.firedrill.run
+codex mcp add firedrill --url https://mcp.firedrill.run && codex mcp login firedrill
 ```
 
-`firedrill mcp --agent claude|codex|other` prints the exact commands for your
-client.
+Grok Build (Cursor): add `{ "mcpServers": { "firedrill": { "url": "https://mcp.firedrill.run" } } }`
+to `.cursor/mcp.json`. VS Code: add
+`{ "servers": { "firedrill": { "type": "http", "url": "https://mcp.firedrill.run" } } }` to
+`.vscode/mcp.json`.
+
+## Apps on localhost
+
+The MCP server can't reach your computer. Your agent shares a local app with the CLI, then
+passes the printed address to Firedrill:
+
+```sh
+npx @firedrill-run/cli tunnel 3000
+```
 
 ## Plugin
 
-The repository root is also a skills-only plugin for clients with plugin
-marketplaces. It packages the same skill and grants no extra permission. Use
-the plugin or the skill install above, not both. See
-[PLUGIN.md](https://github.com/firedrill-tools/firedrill-skills/blob/main/PLUGIN.md).
+The repository root is also a plugin for clients with plugin marketplaces. For Claude Code it
+adds the MCP server as well as the skill. Use the plugin or the separate installs above, not
+both. See [PLUGIN.md](PLUGIN.md).
 
 ## Then ask your agent
 
-> Use Firedrill to simulate the agent in this repository. Show me the plan
-> before running anything.
+> Use Firedrill to check that a new customer can sign up on localhost:3000, then fix what the
+> AI users ran into.
 
-Docs: [docs.firedrill.run](https://docs.firedrill.run). Setup guide for
-agents: [firedrill.run/agent-setup.md](https://firedrill.run/agent-setup.md).
+Docs: [docs.firedrill.run](https://docs.firedrill.run).
 
 ## License
 

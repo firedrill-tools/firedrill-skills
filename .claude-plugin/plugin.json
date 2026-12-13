@@ -1,10 +1,16 @@
 {
   "name": "firedrill",
-  "version": "3.0.2",
-  "description": "Set up Firedrill and run simulations of your AI agent with synthetic users, tools and scenarios.",
+  "version": "4.0.0",
+  "description": "Test your web app with Firedrill's AI users: they use it in real browsers and report where they succeeded, struggled or gave up.",
   "author": {
     "name": "Firedrill"
   },
   "homepage": "https://firedrill.run",
-  "repository": "https://github.com/firedrill-tools/firedrill-skills"
+  "repository": "https://github.com/firedrill-tools/firedrill-skills",
+  "mcpServers": {
+    "firedrill": {
+      "type": "http",
+      "url": "https://mcp.firedrill.run"
+    }
+  }
 }
