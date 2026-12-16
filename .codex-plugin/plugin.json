@@ -1,15 +1,15 @@
 {
   "name": "firedrill",
-  "version": "3.0.2",
-  "description": "Set up Firedrill and run simulations of your AI agent with synthetic users, tools and scenarios.",
+  "version": "4.0.0",
+  "description": "Test your web app with Firedrill's AI users: they use it in real browsers and report where they succeeded, struggled or gave up.",
   "author": {
     "name": "Firedrill"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Firedrill",
-    "shortDescription": "Simulate your AI agent before production",
-    "longDescription": "Instructions for coding agents to set up Firedrill, register the user's AI agent, build its synthetic world, run drills on the user's machine and read the reports. The skill contains instructions only: no credentials, MCP server or runtime. Drills need the Firedrill CLI (npm package firedrill-run); the remote MCP server at https://mcp.firedrill.run is optional.",
+    "shortDescription": "Test your web app with AI users",
+    "longDescription": "Instructions for coding agents to test the web app they build with Firedrill: AI users with their own personas use it in real browsers, on localhost or a deployed address, and report what happened with evidence and next steps. The skill is instructions only: no credentials or runtime. It uses the Firedrill MCP server at https://mcp.firedrill.run and the Firedrill CLI (npm package @firedrill-run/cli), which shares localhost apps.",
     "developerName": "Firedrill",
     "category": "Productivity",
     "capabilities": [],
@@ -17,7 +17,7 @@
     "logo": "./assets/firedrill-icon.svg",
     "websiteURL": "https://firedrill.run",
     "defaultPrompt": [
-      "Use Firedrill to simulate the agent in this repository. Show me the plan before running anything."
+      "Use Firedrill to check that a new customer can sign up on localhost:3000."
     ]
   },
   "requires_local_executor": false

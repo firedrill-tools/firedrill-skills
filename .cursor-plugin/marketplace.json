@@ -1,6 +1,6 @@
 {
   "name": "firedrill",
-  "description": "Firedrill skill for simulating AI agents.",
+  "description": "Firedrill: test your web app with AI users.",
   "owner": {
     "name": "Firedrill"
   },
@@ -8,7 +8,7 @@
     {
       "name": "firedrill",
       "source": "./",
-      "description": "Set up Firedrill and run simulations of your AI agent with synthetic users, tools and scenarios."
+      "description": "Test your web app with Firedrill's AI users: they use it in real browsers and report where they succeeded, struggled or gave up."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "firedrill",
-  "version": "3.0.3",
-  "description": "Set up Firedrill and run simulations of your AI agent in a world of simulated apps, data and people.",
+  "version": "4.0.0",
+  "description": "Test your web app with Firedrill's AI users: they use it in real browsers and report where they succeeded, struggled or gave up.",
   "author": {
     "name": "Firedrill"
   },
@@ -9,7 +9,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Firedrill",
-    "shortDescription": "Simulate your AI agent before production",
+    "shortDescription": "Test your web app with AI users",
     "developerName": "Firedrill"
   }
 }

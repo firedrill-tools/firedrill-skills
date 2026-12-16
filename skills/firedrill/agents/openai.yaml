@@ -1,13 +1,13 @@
 interface:
   display_name: "Firedrill"
-  short_description: "Simulate your AI agent in a world of simulated apps, data and people"
-  default_prompt: "Use $firedrill to inspect this project, plan a simulation of its agent with my approval, run it and explain the report."
+  short_description: "Test your web app with AI users in real browsers"
+  default_prompt: "Use $firedrill to check that a new customer can sign up on localhost:3000, then fix what the AI users ran into."
 policy:
   allow_implicit_invocation: true
 dependencies:
   tools:
     - type: "mcp"
       value: "firedrill"
-      description: "Firedrill remote MCP (optional; cloud authoring, apply, watch and inspect)"
+      description: "Firedrill MCP server: start simulations, wait for them and read the findings"
       transport: "streamable_http"
       url: "https://mcp.firedrill.run"

@@ -54,8 +54,10 @@ put("plugins/firedrill/plugin.json", json(manifest));
 put("plugins/firedrill/.codex-plugin/plugin.json", json({ name: manifest.name, version: manifest.version, description: manifest.description,
   author: { name: "Firedrill" }, skills: "./skills/", interface: manifest.extensions["com.openai"].interface,
   requires_local_executor: manifest.extensions["com.openai"].requires_local_executor }));
+// Claude Code's plugin also adds the hosted MCP server, so one install gives the skill its tools.
 put("plugins/firedrill/.claude-plugin/plugin.json", json({ name: manifest.name, version: manifest.version, description: manifest.description,
-  author: { name: "Firedrill" }, homepage: "https://firedrill.run", repository: "https://github.com/firedrill-tools/firedrill-skills" }));
+  author: { name: "Firedrill" }, homepage: "https://firedrill.run", repository: "https://github.com/firedrill-tools/firedrill-skills",
+  mcpServers: { firedrill: { type: "http", url: "https://mcp.firedrill.run" } } }));
 put("plugins/firedrill/.cursor-plugin/plugin.json", json({ name: manifest.name, version: manifest.version, description: manifest.description,
   author: { name: "Firedrill" }, homepage: "https://firedrill.run", repository: "https://github.com/firedrill-tools/firedrill-skills", skills: "./skills/" }));
 put("plugins/firedrill/kimi.plugin.json", json({ name: manifest.name, version: manifest.version, description: manifest.description,
@@ -94,9 +96,9 @@ for (const [path] of files) if (path.endsWith(".md")) {
 put(".agents/plugins/marketplace.json", json({ name: "firedrill-local", interface: { displayName: "Firedrill" },
   plugins: [{ name: "firedrill", source: { source: "local", path: "./plugins/firedrill" },
     policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" }, category: "Productivity" }] }));
-put(".claude-plugin/marketplace.json", json({ name: "firedrill-local", description: "Firedrill skill for simulating AI agents.", owner: { name: "Firedrill" },
+put(".claude-plugin/marketplace.json", json({ name: "firedrill-local", description: "Firedrill: test your web app with AI users.", owner: { name: "Firedrill" },
   plugins: [{ name: "firedrill", source: "./plugins/firedrill", description: manifest.description }] }));
-put(".cursor-plugin/marketplace.json", json({ name: "firedrill-local", description: "Firedrill skill for simulating AI agents.", owner: { name: "Firedrill" },
+put(".cursor-plugin/marketplace.json", json({ name: "firedrill-local", description: "Firedrill: test your web app with AI users.", owner: { name: "Firedrill" },
   plugins: [{ name: "firedrill", source: "./plugins/firedrill", description: manifest.description }] }));
 put("kimi-marketplace.json", json({ version: "2", plugins: [{ id: "firedrill", displayName: "Firedrill", source: "./plugins/firedrill" }] }));
 put("README.md", read(join(inputRoot, "PLUGIN.md")));
