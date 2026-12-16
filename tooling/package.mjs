@@ -62,7 +62,7 @@ put("plugins/firedrill/.cursor-plugin/plugin.json", json({ name: manifest.name, 
   author: { name: "Firedrill" }, homepage: "https://firedrill.run", repository: "https://github.com/firedrill-tools/firedrill-skills", skills: "./skills/" }));
 put("plugins/firedrill/kimi.plugin.json", json({ name: manifest.name, version: manifest.version, description: manifest.description,
   author: { name: "Firedrill" }, homepage: "https://firedrill.run", skills: "./skills/",
-  interface: { displayName: "Firedrill", shortDescription: "Simulate your AI agent before production", developerName: "Firedrill" } }));
+  interface: { displayName: "Firedrill", shortDescription: "Test your web app with AI users", developerName: "Firedrill" } }));
 const skills = ["firedrill"];
 function copy(directory, target) {
   if (lstatSync(directory).isSymbolicLink() || realpathSync(directory) !== directory) fail("skill directory is not a real directory");
@@ -80,6 +80,7 @@ for (const skill of skills) {
   if (!files.has(target)) put(target, read(licensePath));
 }
 put("plugins/firedrill/README.md", read(join(inputRoot, inputRoot === root ? "README.md" : "distribution/SKILLS_README.md")));
+put("plugins/firedrill/PLUGIN.md", read(join(inputRoot, "PLUGIN.md"))); // the README links to it
 put("plugins/firedrill/LICENSE.md", read(licensePath));
 put("plugins/firedrill/skills/LICENSE.md", read(licensePath));
 // Resolve the actual packaged relative references, including sibling skill refs.
