@@ -3,6 +3,7 @@
  *   node tooling/check.mjs
  * The packager checks plugin.json and every link in the packaged files. This adds: the
  * manifests kept here say the same as plugin.json, and the skill's front matter is valid.
+ * Commands named in the text are checked by commands.mjs.
  */
 import { deepStrictEqual, match, ok, strictEqual } from "node:assert";
 import { execFileSync } from "node:child_process";
@@ -36,7 +37,15 @@ try {
   for (const name of readdirSync(join(root, "skills"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
     const front = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(join(root, "skills", name, "SKILL.md"), "utf8"));
     ok(front, `skills/${name}/SKILL.md has no front matter`);
-    const value = (key) => new RegExp(`^${key}: *(.+)$`, "m").exec(front[1])?.[1].trim() ?? "";
+    // One plain "key: value" a line, which every client's YAML reader takes the same way.
+    const values = new Map();
+    for (const line of front[1].split("\n")) {
+      const [, key, text] = /^([a-z][a-z-]*): +(\S.*)$/.exec(line) ?? [];
+      ok(key && !values.has(key), `skills/${name}: can't read "${line}" in the front matter`);
+      ok(!/: | #|:$|^[\[\]{}>|*&!%#`@"',?-]/.test(text), `skills/${name}: "${key}" would need quotes in YAML`);
+      values.set(key, text.trim());
+    }
+    const value = (key) => values.get(key) ?? "";
     strictEqual(value("name"), name, "A skill's name is its folder's name");
     match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/);
     const description = value("description").length;

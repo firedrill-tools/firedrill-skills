@@ -1,0 +1,54 @@
+# Scans the code and the history. Part of "Check" on pull requests, and every morning on main.
+name: Scan
+on:
+  workflow_call:
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OSV: https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
+  OSV_SHA256: 57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f
+  GITLEAKS: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+jobs:
+  packages:
+    name: Packages and history
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the whole history
+          persist-credentials: false
+      - name: Get the scanners
+        run: |
+          curl -fsSL --retry 3 -o osv-scanner "$OSV"
+          curl -fsSL --retry 3 -o gitleaks.tar.gz "$GITLEAKS"
+          echo "$OSV_SHA256  osv-scanner" | sha256sum --check
+          echo "$GITLEAKS_SHA256  gitleaks.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/bin" gitleaks
+          install -m 755 osv-scanner "$RUNNER_TEMP/bin/osv-scanner"
+          rm osv-scanner gitleaks.tar.gz
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Packages
+        # There are none today; this covers a lock file from the day one is added.
+        run: osv-scanner scan source --recursive --allow-no-lockfiles .
+      - name: Files and history
+        if: always()
+        run: gitleaks git --redact --no-banner .
+  code:
+    name: Code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx install semgrep==1.190.0
+      - run: >-
+          semgrep scan --metrics=off --error
+          --config p/default --config p/nodejs --config p/owasp-top-ten
+          --config p/secrets --config p/github-actions .
