@@ -1,0 +1,47 @@
+# Checks the skill, the plugin manifests, their links and the commands they name, on pull requests
+# into main once they are no longer a draft.
+name: CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+# A newer push replaces the checks of an older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  skill:
+    name: The skill and the plugin
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node tooling/check.mjs
+      - run: node tooling/commands.mjs
+  scan:
+    name: Scan
+    if: ${{ !github.event.pull_request.draft }}
+    uses: ./.github/workflows/scan.yml
+  # The one result that main asks for, whatever the jobs above are called.
+  check:
+    name: Check
+    needs: [skill, scan]
+    if: ${{ always() && !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Did everything pass?
+        env:
+          RESULTS: ${{ needs.skill.result }} ${{ needs.scan.result }}
+        run: |
+          echo "$RESULTS"
+          [ "$RESULTS" = "success success" ]

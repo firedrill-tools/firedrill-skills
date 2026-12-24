@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v3.json
+# CodeRabbit reviews pull requests into main, once each, when they are ready. What to look for is in
+# .coderabbit/instructions. It comments; it never approves or merges.
+version: 3
+language: en-US
+# This repository is public: reviews use only what is in it.
+inheritance: false
+reviews:
+  behavior:
+    profile: chill
+    path_filters:
+      - "!assets/**"
+    code_guidelines:
+      enabled: false
+    multi_repo_analysis:
+      automatic_linking_mode: disabled
+      linked_repositories: []
+    merge_risk_instructions: >-
+      High risk: the plugin manifests, tooling/ and .github/. Low risk: only the README.
+    auto_approvals:
+      enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Once when a pull request is ready, not on every commit. After fixes, ask for one more with the
+    # comment "@coderabbitai review". main, the default branch, is the only one reviewed.
+    incremental_review: false
+  output:
+    summary:
+      placement: walkthrough
+    walkthrough:
+      related_issues: false
+      related_prs: false
+    chat:
+      allow_non_org_members: false
+    metadata:
+      labels:
+        mode: "off"
+      reviewers:
+        mode: "off"
+fun:
+  tone_instructions: >-
+    Plain, short sentences. Say what goes wrong and for whom, then the fix. No praise, no jokes.
