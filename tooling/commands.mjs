@@ -33,12 +33,17 @@ for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWi
   // A command in a sentence can continue on the next line.
   const inline = [...text.replace(/^ *```.*\n[\s\S]*?^ *```/gm, "").matchAll(/`([^`]+)`/g)].map((m) => m[1].replace(/\s+/g, " "));
   for (const code of [...blocks, ...inline]) {
-    const used = /^\s*(?:npx (?:-y )?@firedrill-run\/cli|firedrill) ([a-z][a-z-]*)(.*)$/.exec(code);
-    if (!used) continue;
-    named++;
-    if (!commands.has(used[1])) wrong.push(`${file}: there is no "firedrill ${used[1]}"`);
-    for (const option of used[2].match(/--[a-z][a-z-]*/g) ?? [])
-      if (!options.has(option)) wrong.push(`${file}: "firedrill ${used[1]}" has no ${option}`);
+    // Quoted text is a question or a name, never an option.
+    const words = code.replace(/"[^"]*"|'[^']*'/g, '""').trim().split(/\s+/);
+    if (words[0] === "npx") words.splice(0, words[1] === "-y" ? 2 : 1);
+    const ours = words[0] === "firedrill" || words[0] === "@firedrill-run/cli";
+    // An option on its own in a sentence, such as `--json`, is the CLI's too.
+    if (!ours && !words[0].startsWith("--")) continue;
+    const command = ours && /^[a-z]/.test(words[1] ?? "") ? words[1] : null;
+    if (command) named++;
+    if (command && !commands.has(command)) wrong.push(`${file}: there is no "firedrill ${command}"`);
+    for (const option of words.filter((w) => w.startsWith("--")).map((w) => w.split("=")[0]))
+      if (!options.has(option)) wrong.push(`${file}: firedrill has no ${option}`);
   }
 }
 if (!named) wrong.push("No commands were found in the Markdown files.");
