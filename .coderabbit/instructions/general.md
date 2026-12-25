@@ -19,3 +19,8 @@ People install it as it is on `main`.
   the version there.
 - Instructions are short: an agent reads all of them each time. Flag repetition.
 - Skip style, naming and formatting.
+
+Not worth a comment, unless what someone installs breaks:
+
+- Another way to say what an instruction already says clearly.
+- A case that can only happen in our own check in `tooling/`.
