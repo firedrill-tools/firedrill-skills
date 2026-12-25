@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v3.json
 # CodeRabbit reviews pull requests into main, once each, when they are ready. What to look for is in
-# .coderabbit/instructions. It comments; it never approves or merges.
+# .coderabbit/instructions. GitHub needs its approval before a merge. It never merges.
 version: 3
 language: en-US
 # This repository is public: reviews use only what is in it.
@@ -17,8 +17,12 @@ reviews:
       linked_repositories: []
     merge_risk_instructions: >-
       High risk: the plugin manifests, tooling/ and .github/. Low risk: only the README.
+    # It approves once it has reviewed the latest commit and nothing serious is open. The author can't
+    # ask for the approval itself, only for another review.
     auto_approvals:
-      enabled: false
+      enabled: true
+      min_blocking_severity: major
+      allow_author_approval: false
   auto_review:
     enabled: true
     drafts: false
