@@ -3,8 +3,9 @@
 # .coderabbit/instructions. GitHub needs its approval before a merge. It never merges.
 version: 3
 language: en-US
-# This repository is public: reviews use only what is in it.
-inheritance: false
+# Everything besides reviews (testing the app, writing tests, fixing code, plans) is off for the whole
+# organization in CodeRabbit's own settings.
+inheritance: true
 reviews:
   behavior:
     # Only what matters is a comment on a line. The rest is listed in the review's summary.
@@ -13,6 +14,7 @@ reviews:
       - "!assets/**"
     code_guidelines:
       enabled: false
+    # This repository is public: reviews use only what is in it.
     multi_repo_analysis:
       automatic_linking_mode: disabled
       linked_repositories: []
@@ -43,6 +45,15 @@ reviews:
         mode: "off"
       reviewers:
         mode: "off"
+  tools:
+    # It would wait for our own checks to end before it reviews. GitHub already stops a merge without them.
+    github-checks:
+      enabled: false
+    # Style of notes.
+    languagetool:
+      enabled: false
+    markdownlint:
+      enabled: false
 fun:
   tone_instructions: >-
     Plain, short sentences. Say what goes wrong and for whom, then the fix. No praise, no jokes.
